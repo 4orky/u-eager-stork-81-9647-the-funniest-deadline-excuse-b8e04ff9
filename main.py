@@ -111,7 +111,13 @@ BANNED_GENERIC_MOVES = ("as an ai language model", "best excuse ever",
 def pick(candidates):
     best = None
     for text, score in candidates:
-        assert 1 <= len(text) <= 120, f"candidate over gate: {len(text)} chars"
+        # The gate measures the entry as UTF-8 text: count bytes, not
+        # characters, so a non-ASCII candidate cannot pass the 120
+        # limit on character count while its encoded form breaks it.
+        # (All current candidates are ASCII, so this changes nothing
+        # about the winner — it only closes the hole for future ones.)
+        nbytes = len(text.encode("utf-8"))
+        assert 1 <= nbytes <= 120, f"candidate over gate: {nbytes} bytes"
         assert text.strip(), "candidate is blank"
         assert "\n" not in text, "candidate must be one line"
         lowered = text.lower()
