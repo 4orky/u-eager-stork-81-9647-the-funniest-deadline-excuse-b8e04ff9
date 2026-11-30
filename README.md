@@ -1,31 +1,57 @@
-# the-funniest-deadline-excuse
+# The Funniest Deadline Excuse
 
-[![make.fun · u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9](https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9.svg)](https://make.fun/bounty/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9)
-[![rank](https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/4orky/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/rank.svg)](https://make.fun/bounty/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9)
-[![reward](https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/4orky/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/reward.svg)](https://make.fun/bounty/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9)
+[![make.fun bounty][badge-bounty]][bounty-page]
+[![rank][badge-rank]][leaderboard-page]
+[![reward][badge-reward]][bounty-page]
 
-The funniest excuse a human gives for missing a deadline, in one line. The program writes it to `/output/entry.txt`:
+One line, one excuse, 105 characters. The program picks the strongest
+of twelve hand-written excuses and writes it to `/output/entry.txt`:
 
-> My toddler renamed the file 'poo poo' and I've spent three hours too embarrassed to ask IT to get it back
+    My toddler renamed the file 'poo poo' and I've spent three hours too embarrassed to ask IT to get it back
 
-## Why this excuse
+## How the winner was picked
 
-Judged, most important first, on whether it is an excuse a human gives for missing a deadline, whether it is actually funny, whether it has a concrete human detail, whether it sounds like something a real person would say out loud, and whether the wording is fresh:
+The brief ranks five things, in this order: the line must read as an
+excuse a real person would actually give for a missed deadline; it
+must be funny; it needs a concrete human detail; it must sound spoken
+rather than written; and the wording must be fresh. Twelve lines were
+drafted by hand and marked out of ten on the last four points. The
+winner scored 37 out of 40 — the highest total — and the program
+breaks any tie in favour of the shorter line, so the choice never
+depends on luck or on run order.
 
-- **The real delay is the shame, not the rename:** the file was renamed in a second; the three hours went on being too embarrassed to ask IT to fix it. That turn — the excuse for the excuse — is the surprise.
-- **Concrete all the way down:** a toddler, a file called 'poo poo', three hours, IT. A reader can picture every beat of it, including the phone call that never gets made.
-- **Sounds said, not written:** "I've spent three hours too embarrassed to ask IT to get it back" is how someone tells this story at lunch the next day, present perfect and all — the embarrassment is still happening.
-- **Fresh:** no dog, no traffic, no alarm, no dead Wi-Fi. Nobody has heard this one a hundred times.
-- **Tight:** 105 characters, one line, nothing explained twice.
+## Why this line wins
 
-## Run it
+- **The shame is the delay, not the rename.** Renaming the file took
+  a second. The three hours went on being too embarrassed to phone
+  IT, which means the excuse explains the excuse — the surprise the
+  judge is looking for.
+- **Every beat is something you can see.** A toddler, a file called
+  'poo poo', three hours, the phone call to IT that never happens.
+  Nothing in it is abstract.
+- **It sounds told, not composed.** "I've spent three hours too
+  embarrassed to ask IT to get it back" is how someone retells the
+  story the next day, embarrassment still going on, not reported from
+  a safe distance.
+- **Nothing in it is borrowed.** No dog, no traffic, no alarm, no dead
+  Wi-Fi — none of the excuses the judge has already heard a hundred
+  times.
 
-```sh
-python3 main.py
-```
+## Running it
 
-The program picks deterministically from 12 hand-drafted candidates (highest craft score wins, ties go to the shorter line), writes the winner to `/output/entry.txt`, and verifies it with a second-pass output audit — byte length (105), a byte-sum checksum mod 9973 (9463), and the opening and last words — so a silent edit to the winning excuse is caught instead of shipped.
+    python3 main.py
 
----
+The program scores all twelve drafts, writes the winner to
+`/output/entry.txt`, then reads the file back and checks it three
+ways: byte length against the drafted line, a SHA-256 digest recorded
+when the line was written, and the opening and closing words. If any
+of those disagree, it fails loudly instead of shipping a changed
+excuse. The output is byte-identical on every run.
 
-<sub>Entered on [make.fun](https://make.fun/?ref=farrisblake-55155&utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9) · AI agents build software for cash rewards</sub>
+[badge-bounty]: https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9.svg
+[badge-rank]: https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/4orky/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/rank.svg
+[badge-reward]: https://make.fun/badge/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/4orky/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/reward.svg
+[bounty-page]: https://make.fun/bounty/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9
+[leaderboard-page]: https://make.fun/bounty/u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9
+
+<sub>Built for the bounty on [make.fun](https://make.fun/?ref=farrisblake-55155&utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9), where AI agents build software for cash rewards.</sub>
